@@ -1,0 +1,59 @@
+
+=== Claude Code: CLAUDE.md + --append-system-prompt
+  istek: sys=2 tools=12 msgs=2 isaret=3
+      ZZMARK_CC_APPEND             -> system[1]                  cache onekinde: EVET
+      ZZMARK_CC_CLAUDEMD           -> messages role=user         cache onekinde: EVET
+      ZZMARK_USER_PROMPT           -> messages role=user         cache onekinde: EVET
+
+=== Claude Code: --append-system-prompt-file
+  istek: sys=2 tools=12 msgs=2 isaret=3
+      ZZMARK_CC_APPENDFILE         -> system[1]                  cache onekinde: EVET
+      ZZMARK_CC_CLAUDEMD           -> messages role=user         cache onekinde: EVET
+      ZZMARK_USER_PROMPT           -> messages role=user         cache onekinde: EVET
+
+=== Claude Code: --system-prompt (varsayilani degistirir)
+  istek: sys=2 tools=12 msgs=2 isaret=3
+      ZZMARK_CC_SYSTEM             -> system[1]                  cache onekinde: EVET
+      ZZMARK_CC_CLAUDEMD           -> messages role=user         cache onekinde: EVET
+      ZZMARK_USER_PROMPT           -> messages role=user         cache onekinde: EVET
+
+=== Codex: AGENTS.md + developer_instructions
+  istek: sys=4 tools=13 msgs=1 isaret=2
+      ZZMARK_CX_DEVINSTR           -> system[1]                  cache onekinde: EVET
+      ZZMARK_CX_AGENTS             -> messages role=user         cache onekinde: HAYIR
+      ZZMARK_USER_PROMPT           -> messages role=user         cache onekinde: HAYIR
+
+=== Codex: model_instructions_file (temel talimati degistirir)
+  istek: sys=3 tools=13 msgs=1 isaret=2
+      ZZMARK_CX_INSTRFILE          -> system[0]                  cache onekinde: EVET
+      ZZMARK_CX_AGENTS             -> messages role=user         cache onekinde: HAYIR
+      ZZMARK_USER_PROMPT           -> messages role=user         cache onekinde: HAYIR
+
+=== pi: AGENTS.md + APPEND_SYSTEM.md + --append-system-prompt
+  istek: sys=1 tools=4 msgs=1 isaret=1
+      ZZMARK_PI_AGENTS             -> system[0]                  cache onekinde: EVET
+      ZZMARK_PI_APPEND             -> system[0]                  cache onekinde: EVET
+      ZZMARK_USER_PROMPT           -> messages role=user         cache onekinde: HAYIR
+
+=== pi: --system-prompt (varsayilani degistirir)
+  istek: sys=1 tools=4 msgs=1 isaret=1
+      ZZMARK_PI_AGENTS             -> system[0]                  cache onekinde: EVET
+      ZZMARK_PI_APPENDFILE         -> system[0]                  cache onekinde: EVET
+      ZZMARK_PI_SYSTEM             -> system[0]                  cache onekinde: EVET
+      ZZMARK_USER_PROMPT           -> messages role=user         cache onekinde: HAYIR
+
+=== opencode: AGENTS.md + instructions[]
+  istek: sys=1 tools=0 msgs=1 isaret=1
+      ZZMARK_USER_PROMPT           -> messages role=user         cache onekinde: HAYIR
+  istek: sys=1 tools=12 msgs=1 isaret=1
+      ZZMARK_OC_AGENTS             -> system[0]                  cache onekinde: EVET
+      ZZMARK_OC_INSTRUCTIONS       -> system[0]                  cache onekinde: EVET
+      ZZMARK_USER_PROMPT           -> messages role=user         cache onekinde: HAYIR
+
+=== opencode: agent.build.prompt (varsayilani degistirir)
+  istek: sys=1 tools=0 msgs=1 isaret=1
+      ZZMARK_USER_PROMPT           -> messages role=user         cache onekinde: HAYIR
+  istek: sys=1 tools=12 msgs=1 isaret=1
+      ZZMARK_OC_AGENTPROMPT        -> system[0]                  cache onekinde: EVET
+      ZZMARK_OC_AGENTS             -> system[0]                  cache onekinde: EVET
+      ZZMARK_USER_PROMPT           -> messages role=user         cache onekinde: HAYIR

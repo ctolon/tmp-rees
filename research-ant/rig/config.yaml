@@ -1,0 +1,54 @@
+model_list:
+  # 1) Varsayılan: LiteLLM işaret eklemez.
+  - model_name: claude-opus-5-5
+    litellm_params:
+      model: vertex_ai/claude-opus-5-5
+      vertex_project: os.environ/VERTEX_PROJECT
+      vertex_location: global
+      additional_drop_params: ["store"]   # pi `store` gönderir; yalnızca bu parametre atılır
+
+  # 2) Sohbet ve agent: turlar arası 5 dakikadan kısa.
+  - model_name: claude-opus-5-5-chat
+    litellm_params:
+      model: vertex_ai/claude-opus-5-5
+      vertex_project: os.environ/VERTEX_PROJECT
+      vertex_location: global
+      additional_drop_params: ["store"]   # pi `store` gönderir; yalnızca bu parametre atılır
+      cache_control_injection_points:
+        - location: message
+          role: system
+        - location: message
+          index: -1
+        - location: message
+          role: developer      # Codex system prompt'u bu rolle gönderir
+
+  # 3) Aralıklı oturum: kullanıcı 5–60 dk sonra dönüyor.
+  - model_name: claude-opus-5-5-session
+    litellm_params:
+      model: vertex_ai/claude-opus-5-5
+      vertex_project: os.environ/VERTEX_PROJECT
+      vertex_location: global
+      additional_drop_params: ["store"]   # pi `store` gönderir; yalnızca bu parametre atılır
+      cache_control_injection_points:
+        - location: message
+          role: system
+          control: {type: ephemeral, ttl: "1h"}
+        - location: message
+          index: -1
+          control: {type: ephemeral, ttl: "1h"}
+        - location: message
+          role: developer
+          control: {type: ephemeral, ttl: "1h"}
+
+  # 4) Tek seferlik büyük işler: ortak system prompt, her istekte farklı içerik.
+  - model_name: claude-opus-5-5-oneshot
+    litellm_params:
+      model: vertex_ai/claude-opus-5-5
+      vertex_project: os.environ/VERTEX_PROJECT
+      vertex_location: global
+      additional_drop_params: ["store"]   # pi `store` gönderir; yalnızca bu parametre atılır
+      cache_control_injection_points:
+        - location: message
+          role: system
+        - location: message
+          role: developer

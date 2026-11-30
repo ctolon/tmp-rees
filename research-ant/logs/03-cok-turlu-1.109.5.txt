@@ -1,0 +1,27 @@
+
+=== agy -> claude-opus-5-5-chat (3 tur)
+  istek 1: sys=1 tools=15 msgs= 1 isaret=0 ttl=-     | toplam~ 10115 okuma=     0 (  0%) yazma=     0 cachesiz= 10115
+  istek 2: sys=1 tools=15 msgs= 3 isaret=0 ttl=-     | toplam~ 10323 okuma=     0 (  0%) yazma=     0 cachesiz= 10323
+  istek 3: sys=1 tools=15 msgs= 5 isaret=0 ttl=-     | toplam~ 10531 okuma=     0 (  0%) yazma=     0 cachesiz= 10531
+
+=== agy -> claude-opus-5-5-session (2 tur)
+  istek 1: sys=1 tools=15 msgs= 1 isaret=0 ttl=-     | toplam~ 10116 okuma=     0 (  0%) yazma=     0 cachesiz= 10116
+  istek 2: sys=1 tools=15 msgs= 3 isaret=0 ttl=-     | toplam~ 10324 okuma=     0 (  0%) yazma=     0 cachesiz= 10324
+
+=== codex -> claude-opus-5-5-chat (3 tur)
+  istek 1: sys=3 tools=13 msgs= 1 isaret=3 ttl=5m    | toplam~  9831 okuma=     0 (  0%) yazma=  9831 cachesiz=     0
+  istek 2: sys=3 tools=13 msgs= 3 isaret=3 ttl=5m    | toplam~  9865 okuma=  9831 ( 99%) yazma=    34 cachesiz=     0
+  istek 3: sys=3 tools=13 msgs= 5 isaret=3 ttl=5m    | toplam~  9899 okuma=  9865 ( 99%) yazma=    34 cachesiz=     0
+
+=== pi -> claude-opus-5-5-chat (2 tur)
+  istek 1: sys=1 tools= 4 msgs= 1 isaret=2 ttl=5m    | toplam~  1364 okuma=     0 (  0%) yazma=  1364 cachesiz=     0
+  istek 2: sys=1 tools= 4 msgs= 3 isaret=2 ttl=5m    | toplam~  1398 okuma=  1364 ( 97%) yazma=    34 cachesiz=     0
+
+=== opencode -> claude-opus-5-5-chat (2 tur)
+  istek 1: sys=1 tools= 0 msgs= 1 isaret=2 ttl=5m    | toplam~   522 okuma=     0 (  0%) yazma=   522 cachesiz=     0
+  istek 2: sys=1 tools=12 msgs= 1 isaret=2 ttl=5m    | toplam~  6828 okuma=     0 (  0%) yazma=  6828 cachesiz=     0
+  istek 3: sys=1 tools=12 msgs= 3 isaret=2 ttl=5m    | toplam~  6862 okuma=  6828 ( 99%) yazma=    34 cachesiz=     0
+
+=== claude -> claude-opus-5-5 (2 tur)
+  istek 1: sys=2 tools=12 msgs= 2 isaret=3 ttl=5m    | toplam~ 12299 okuma=     0 (  0%) yazma= 12299 cachesiz=     0
+  istek 2: sys=2 tools=12 msgs= 4 isaret=3 ttl=5m    | toplam~ 12333 okuma= 12299 ( 99%) yazma=    34 cachesiz=     0

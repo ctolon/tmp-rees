@@ -1,0 +1,44 @@
+{"marker":"=== Claude Code -> claude-opus-5-5"}
+{"t": "19:46:55", "url": "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict", "n_system": 2, "n_tools": 12, "n_messages": 2, "max_tokens": 128000, "marks": [["system[0]", {"type": "ephemeral"}], ["system[1]", {"type": "ephemeral"}], ["messages[1].content[0] role=system", {"type": "ephemeral"}]]}
+{"marker":"=== Codex -> claude-opus-5-5"}
+{"t": "19:46:58", "url": "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict", "n_system": 3, "n_tools": 13, "n_messages": 1, "max_tokens": 4096, "marks": []}
+{"marker":"=== pi (OpenAI uyumlu) -> claude-opus-5-5"}
+{"t": "19:46:59", "url": "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict", "n_system": 1, "n_tools": 4, "n_messages": 1, "max_tokens": 16384, "marks": []}
+{"marker":"=== opencode (OpenAI uyumlu) -> claude-opus-5-5"}
+{"t": "19:47:00", "url": "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict", "n_system": 1, "n_tools": 0, "n_messages": 1, "max_tokens": 4096, "marks": []}
+{"t": "19:47:00", "url": "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict", "n_system": 1, "n_tools": 12, "n_messages": 1, "max_tokens": 32000, "marks": []}
+{"marker":"=== agy (Gemini protokolü) -> claude-opus-5-5"}
+{"t": "19:47:01", "url": "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict", "n_system": 1, "n_tools": 15, "n_messages": 1, "max_tokens": 65536, "marks": []}
+{"marker":"=== Claude Code -> claude-opus-5-5-chat"}
+{"t": "19:47:03", "url": "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict", "n_system": 2, "n_tools": 12, "n_messages": 2, "max_tokens": 128000, "marks": [["system[0]", {"type": "ephemeral"}], ["system[1]", {"type": "ephemeral"}], ["messages[1].content[0] role=system", {"type": "ephemeral"}]]}
+{"marker":"=== Codex -> claude-opus-5-5-chat"}
+{"t": "19:47:03", "url": "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict", "n_system": 3, "n_tools": 13, "n_messages": 1, "max_tokens": 4096, "marks": [["system[0]", {"type": "ephemeral"}], ["system[2]", {"type": "ephemeral"}], ["messages[0].content[1] role=user", {"type": "ephemeral"}]]}
+{"marker":"=== pi (OpenAI uyumlu) -> claude-opus-5-5-chat"}
+{"t": "19:47:04", "url": "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict", "n_system": 1, "n_tools": 4, "n_messages": 1, "max_tokens": 16384, "marks": [["system[0]", {"type": "ephemeral"}], ["messages[0].content[0] role=user", {"type": "ephemeral"}]]}
+{"marker":"=== opencode (OpenAI uyumlu) -> claude-opus-5-5-chat"}
+{"t": "19:47:05", "url": "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict", "n_system": 1, "n_tools": 0, "n_messages": 1, "max_tokens": 4096, "marks": [["system[0]", {"type": "ephemeral"}], ["messages[0].content[0] role=user", {"type": "ephemeral"}]]}
+{"t": "19:47:05", "url": "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict", "n_system": 1, "n_tools": 12, "n_messages": 1, "max_tokens": 32000, "marks": [["system[0]", {"type": "ephemeral"}], ["messages[0].content[0] role=user", {"type": "ephemeral"}]]}
+{"marker":"=== agy (Gemini protokolü) -> claude-opus-5-5-chat"}
+{"t": "19:47:06", "url": "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict", "n_system": 1, "n_tools": 15, "n_messages": 1, "max_tokens": 65536, "marks": []}
+{"marker":"=== Claude Code -> claude-opus-5-5-session"}
+{"t": "19:47:07", "url": "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict", "n_system": 2, "n_tools": 12, "n_messages": 2, "max_tokens": 128000, "marks": [["system[0]", {"type": "ephemeral"}], ["system[1]", {"type": "ephemeral"}], ["messages[1].content[0] role=system", {"type": "ephemeral"}]]}
+{"marker":"=== Codex -> claude-opus-5-5-session"}
+{"t": "19:47:08", "url": "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict", "n_system": 3, "n_tools": 13, "n_messages": 1, "max_tokens": 4096, "marks": [["system[0]", {"type": "ephemeral", "ttl": "1h"}], ["system[2]", {"type": "ephemeral", "ttl": "1h"}], ["messages[0].content[1] role=user", {"type": "ephemeral", "ttl": "1h"}]]}
+{"marker":"=== pi (OpenAI uyumlu) -> claude-opus-5-5-session"}
+{"t": "19:47:08", "url": "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict", "n_system": 1, "n_tools": 4, "n_messages": 1, "max_tokens": 16384, "marks": [["system[0]", {"type": "ephemeral", "ttl": "1h"}], ["messages[0].content[0] role=user", {"type": "ephemeral", "ttl": "1h"}]]}
+{"marker":"=== opencode (OpenAI uyumlu) -> claude-opus-5-5-session"}
+{"t": "19:47:10", "url": "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict", "n_system": 1, "n_tools": 0, "n_messages": 1, "max_tokens": 4096, "marks": [["system[0]", {"type": "ephemeral", "ttl": "1h"}], ["messages[0].content[0] role=user", {"type": "ephemeral", "ttl": "1h"}]]}
+{"t": "19:47:10", "url": "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict", "n_system": 1, "n_tools": 12, "n_messages": 1, "max_tokens": 32000, "marks": [["system[0]", {"type": "ephemeral", "ttl": "1h"}], ["messages[0].content[0] role=user", {"type": "ephemeral", "ttl": "1h"}]]}
+{"marker":"=== agy (Gemini protokolü) -> claude-opus-5-5-session"}
+{"t": "19:47:11", "url": "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict", "n_system": 1, "n_tools": 15, "n_messages": 1, "max_tokens": 65536, "marks": []}
+{"marker":"=== Claude Code -> claude-opus-5-5-oneshot"}
+{"t": "19:47:12", "url": "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict", "n_system": 2, "n_tools": 12, "n_messages": 2, "max_tokens": 128000, "marks": [["system[0]", {"type": "ephemeral"}], ["system[1]", {"type": "ephemeral"}], ["messages[1].content[0] role=system", {"type": "ephemeral"}]]}
+{"marker":"=== Codex -> claude-opus-5-5-oneshot"}
+{"t": "19:47:12", "url": "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict", "n_system": 3, "n_tools": 13, "n_messages": 1, "max_tokens": 4096, "marks": [["system[0]", {"type": "ephemeral"}], ["system[2]", {"type": "ephemeral"}]]}
+{"marker":"=== pi (OpenAI uyumlu) -> claude-opus-5-5-oneshot"}
+{"t": "19:47:13", "url": "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict", "n_system": 1, "n_tools": 4, "n_messages": 1, "max_tokens": 16384, "marks": [["system[0]", {"type": "ephemeral"}]]}
+{"marker":"=== opencode (OpenAI uyumlu) -> claude-opus-5-5-oneshot"}
+{"t": "19:47:14", "url": "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict", "n_system": 1, "n_tools": 0, "n_messages": 1, "max_tokens": 4096, "marks": [["system[0]", {"type": "ephemeral"}]]}
+{"t": "19:47:14", "url": "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict", "n_system": 1, "n_tools": 12, "n_messages": 1, "max_tokens": 32000, "marks": [["system[0]", {"type": "ephemeral"}]]}
+{"marker":"=== agy (Gemini protokolü) -> claude-opus-5-5-oneshot"}
+{"t": "19:47:15", "url": "https://aiplatform.googleapis.com/v1/projects/test-project/locations/global/publishers/anthropic/models/claude-opus-5-5:streamRawPredict", "n_system": 1, "n_tools": 15, "n_messages": 1, "max_tokens": 65536, "marks": []}

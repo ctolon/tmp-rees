@@ -1,0 +1,107 @@
+
+=== Claude Code -> claude-opus-5-5
+  streamRawPredict system=2 tools=12 msgs=2
+      system[0]: {"type": "ephemeral"}
+      system[1]: {"type": "ephemeral"}
+      messages[1].content[0] role=system: {"type": "ephemeral"}
+
+=== Codex -> claude-opus-5-5
+  streamRawPredict system=3 tools=13 msgs=1
+      (no cache_control)
+
+=== pi (OpenAI uyumlu) -> claude-opus-5-5
+  streamRawPredict system=1 tools=4 msgs=1
+      (no cache_control)
+
+=== opencode (OpenAI uyumlu) -> claude-opus-5-5
+  streamRawPredict system=1 tools=0 msgs=1
+      (no cache_control)
+  streamRawPredict system=1 tools=12 msgs=1
+      (no cache_control)
+
+=== agy (Gemini protokolü) -> claude-opus-5-5
+  streamRawPredict system=1 tools=15 msgs=1
+      (no cache_control)
+
+=== Claude Code -> claude-opus-5-5-chat
+  streamRawPredict system=2 tools=12 msgs=2
+      system[0]: {"type": "ephemeral"}
+      system[1]: {"type": "ephemeral"}
+      messages[1].content[0] role=system: {"type": "ephemeral"}
+
+=== Codex -> claude-opus-5-5-chat
+  streamRawPredict system=3 tools=13 msgs=1
+      system[0]: {"type": "ephemeral"}
+      system[2]: {"type": "ephemeral"}
+      messages[0].content[1] role=user: {"type": "ephemeral"}
+
+=== pi (OpenAI uyumlu) -> claude-opus-5-5-chat
+  streamRawPredict system=1 tools=4 msgs=1
+      system[0]: {"type": "ephemeral"}
+      messages[0].content[0] role=user: {"type": "ephemeral"}
+
+=== opencode (OpenAI uyumlu) -> claude-opus-5-5-chat
+  streamRawPredict system=1 tools=0 msgs=1
+      system[0]: {"type": "ephemeral"}
+      messages[0].content[0] role=user: {"type": "ephemeral"}
+  streamRawPredict system=1 tools=12 msgs=1
+      system[0]: {"type": "ephemeral"}
+      messages[0].content[0] role=user: {"type": "ephemeral"}
+
+=== agy (Gemini protokolü) -> claude-opus-5-5-chat
+  streamRawPredict system=1 tools=15 msgs=1
+      (no cache_control)
+
+=== Claude Code -> claude-opus-5-5-session
+  streamRawPredict system=2 tools=12 msgs=2
+      system[0]: {"type": "ephemeral"}
+      system[1]: {"type": "ephemeral"}
+      messages[1].content[0] role=system: {"type": "ephemeral"}
+
+=== Codex -> claude-opus-5-5-session
+  streamRawPredict system=3 tools=13 msgs=1
+      system[0]: {"type": "ephemeral", "ttl": "1h"}
+      system[2]: {"type": "ephemeral", "ttl": "1h"}
+      messages[0].content[1] role=user: {"type": "ephemeral", "ttl": "1h"}
+
+=== pi (OpenAI uyumlu) -> claude-opus-5-5-session
+  streamRawPredict system=1 tools=4 msgs=1
+      system[0]: {"type": "ephemeral", "ttl": "1h"}
+      messages[0].content[0] role=user: {"type": "ephemeral", "ttl": "1h"}
+
+=== opencode (OpenAI uyumlu) -> claude-opus-5-5-session
+  streamRawPredict system=1 tools=0 msgs=1
+      system[0]: {"type": "ephemeral", "ttl": "1h"}
+      messages[0].content[0] role=user: {"type": "ephemeral", "ttl": "1h"}
+  streamRawPredict system=1 tools=12 msgs=1
+      system[0]: {"type": "ephemeral", "ttl": "1h"}
+      messages[0].content[0] role=user: {"type": "ephemeral", "ttl": "1h"}
+
+=== agy (Gemini protokolü) -> claude-opus-5-5-session
+  streamRawPredict system=1 tools=15 msgs=1
+      (no cache_control)
+
+=== Claude Code -> claude-opus-5-5-oneshot
+  streamRawPredict system=2 tools=12 msgs=2
+      system[0]: {"type": "ephemeral"}
+      system[1]: {"type": "ephemeral"}
+      messages[1].content[0] role=system: {"type": "ephemeral"}
+
+=== Codex -> claude-opus-5-5-oneshot
+  streamRawPredict system=3 tools=13 msgs=1
+      system[0]: {"type": "ephemeral"}
+      system[2]: {"type": "ephemeral"}
+
+=== pi (OpenAI uyumlu) -> claude-opus-5-5-oneshot
+  streamRawPredict system=1 tools=4 msgs=1
+      system[0]: {"type": "ephemeral"}
+
+=== opencode (OpenAI uyumlu) -> claude-opus-5-5-oneshot
+  streamRawPredict system=1 tools=0 msgs=1
+      system[0]: {"type": "ephemeral"}
+  streamRawPredict system=1 tools=12 msgs=1
+      system[0]: {"type": "ephemeral"}
+
+=== agy (Gemini protokolü) -> claude-opus-5-5-oneshot
+  streamRawPredict system=1 tools=15 msgs=1
+      (no cache_control)

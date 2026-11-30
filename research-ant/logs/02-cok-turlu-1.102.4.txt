@@ -1,0 +1,95 @@
+
+=== claude -> claude-opus-5-5 (4 tur)
+  istek 1: sys=2 tools=12 msgs= 2 isaret=3 ttl=5m    | toplam~ 12299 okuma=     0 (  0%) yazma= 12299 cachesiz=     0
+  istek 2: sys=2 tools=12 msgs= 4 isaret=3 ttl=5m    | toplam~ 12333 okuma= 12299 ( 99%) yazma=    34 cachesiz=     0
+  istek 3: sys=2 tools=12 msgs= 6 isaret=3 ttl=5m    | toplam~ 12367 okuma= 12333 ( 99%) yazma=    34 cachesiz=     0
+  istek 4: sys=2 tools=12 msgs= 8 isaret=3 ttl=5m    | toplam~ 12401 okuma= 12367 ( 99%) yazma=    34 cachesiz=     0
+
+=== codex -> claude-opus-5-5-chat (4 tur)
+  istek 1: sys=3 tools=13 msgs= 1 isaret=3 ttl=5m    | toplam~  9832 okuma=     0 (  0%) yazma=  9832 cachesiz=     0
+  istek 2: sys=3 tools=13 msgs= 3 isaret=3 ttl=5m    | toplam~  9866 okuma=  9832 ( 99%) yazma=    34 cachesiz=     0
+  istek 3: sys=3 tools=13 msgs= 5 isaret=3 ttl=5m    | toplam~  9900 okuma=  9866 ( 99%) yazma=    34 cachesiz=     0
+  istek 4: sys=3 tools=13 msgs= 7 isaret=3 ttl=5m    | toplam~  9934 okuma=  9900 ( 99%) yazma=    34 cachesiz=     0
+
+=== codex -> claude-opus-5-5 (4 tur)
+  istek 1: sys=3 tools=13 msgs= 1 isaret=0 ttl=-     | toplam~  9829 okuma=     0 (  0%) yazma=     0 cachesiz=  9829
+  istek 2: sys=3 tools=13 msgs= 3 isaret=0 ttl=-     | toplam~  9863 okuma=     0 (  0%) yazma=     0 cachesiz=  9863
+  istek 3: sys=3 tools=13 msgs= 5 isaret=0 ttl=-     | toplam~  9897 okuma=     0 (  0%) yazma=     0 cachesiz=  9897
+  istek 4: sys=3 tools=13 msgs= 7 isaret=0 ttl=-     | toplam~  9931 okuma=     0 (  0%) yazma=     0 cachesiz=  9931
+
+=== pi -> claude-opus-5-5-chat (4 tur)
+  istek 1: sys=1 tools= 4 msgs= 1 isaret=2 ttl=5m    | toplam~  1364 okuma=     0 (  0%) yazma=  1364 cachesiz=     0
+  istek 2: sys=1 tools= 4 msgs= 3 isaret=2 ttl=5m    | toplam~  1398 okuma=  1364 ( 97%) yazma=    34 cachesiz=     0
+  istek 3: sys=1 tools= 4 msgs= 5 isaret=2 ttl=5m    | toplam~  1432 okuma=  1398 ( 97%) yazma=    34 cachesiz=     0
+  istek 4: sys=1 tools= 4 msgs= 7 isaret=2 ttl=5m    | toplam~  1466 okuma=  1432 ( 97%) yazma=    34 cachesiz=     0
+
+=== pi -> claude-opus-5-5 (3 tur)
+  istek 1: sys=1 tools= 4 msgs= 1 isaret=0 ttl=-     | toplam~  1363 okuma=     0 (  0%) yazma=     0 cachesiz=  1363
+  istek 2: sys=1 tools= 4 msgs= 3 isaret=0 ttl=-     | toplam~  1397 okuma=     0 (  0%) yazma=     0 cachesiz=  1397
+  istek 3: sys=1 tools= 4 msgs= 5 isaret=0 ttl=-     | toplam~  1431 okuma=     0 (  0%) yazma=     0 cachesiz=  1431
+
+=== opencode -> claude-opus-5-5-chat (4 tur)
+  istek 1: sys=1 tools= 0 msgs= 1 isaret=2 ttl=5m    | toplam~   522 okuma=     0 (  0%) yazma=   522 cachesiz=     0
+  istek 2: sys=1 tools=12 msgs= 1 isaret=2 ttl=5m    | toplam~  6827 okuma=     0 (  0%) yazma=  6827 cachesiz=     0
+  istek 3: sys=1 tools=12 msgs= 3 isaret=2 ttl=5m    | toplam~  6861 okuma=  6827 ( 99%) yazma=    34 cachesiz=     0
+  istek 4: sys=1 tools=12 msgs= 5 isaret=2 ttl=5m    | toplam~  6895 okuma=  6861 ( 99%) yazma=    34 cachesiz=     0
+  istek 5: sys=1 tools=12 msgs= 7 isaret=2 ttl=5m    | toplam~  6929 okuma=  6895 ( 99%) yazma=    34 cachesiz=     0
+
+=== opencode -> claude-opus-5-5 (3 tur)
+  istek 1: sys=1 tools= 0 msgs= 1 isaret=0 ttl=-     | toplam~   522 okuma=     0 (  0%) yazma=     0 cachesiz=   522
+  istek 2: sys=1 tools=12 msgs= 1 isaret=0 ttl=-     | toplam~  6823 okuma=     0 (  0%) yazma=     0 cachesiz=  6823
+  istek 3: sys=1 tools=12 msgs= 3 isaret=0 ttl=-     | toplam~  6857 okuma=     0 (  0%) yazma=     0 cachesiz=  6857
+  istek 4: sys=1 tools=12 msgs= 5 isaret=0 ttl=-     | toplam~  6891 okuma=     0 (  0%) yazma=     0 cachesiz=  6891
+
+=== agy -> claude-opus-5-5-chat (3 tur)
+  istek 1: sys=1 tools=15 msgs= 1 isaret=0 ttl=-     | toplam~ 10115 okuma=     0 (  0%) yazma=     0 cachesiz= 10115
+  istek 2: sys=1 tools=15 msgs= 3 isaret=0 ttl=-     | toplam~ 10323 okuma=     0 (  0%) yazma=     0 cachesiz= 10323
+  istek 3: sys=1 tools=15 msgs= 5 isaret=0 ttl=-     | toplam~ 10531 okuma=     0 (  0%) yazma=     0 cachesiz= 10531
+
+=== codex -> claude-opus-5-5-session (3 tur)
+  istek 1: sys=3 tools=13 msgs= 1 isaret=3 ttl=1h    | toplam~  9833 okuma=     0 (  0%) yazma=  9833 cachesiz=     0
+  istek 2: sys=3 tools=13 msgs= 3 isaret=3 ttl=1h    | toplam~  9867 okuma=  9833 ( 99%) yazma=    34 cachesiz=     0
+  istek 3: sys=3 tools=13 msgs= 5 isaret=3 ttl=1h    | toplam~  9901 okuma=  9867 ( 99%) yazma=    34 cachesiz=     0
+
+=== codex -> claude-opus-5-5-oneshot (3 tur)
+  istek 1: sys=3 tools=13 msgs= 1 isaret=2 ttl=5m    | toplam~  9833 okuma=     0 (  0%) yazma=  9676 cachesiz=   157
+  istek 2: sys=3 tools=13 msgs= 3 isaret=2 ttl=5m    | toplam~  9867 okuma=  9676 ( 98%) yazma=     0 cachesiz=   191
+  istek 3: sys=3 tools=13 msgs= 5 isaret=2 ttl=5m    | toplam~  9901 okuma=  9676 ( 97%) yazma=     0 cachesiz=   225
+
+=== codex -> claude-opus-5-5-chat (2 tur)
+  istek 1: sys=3 tools=13 msgs= 1 isaret=3 ttl=5m    | toplam~  9832 okuma=     0 (  0%) yazma=  9832 cachesiz=     0
+  istek 2: sys=3 tools=13 msgs= 3 isaret=3 ttl=5m    | toplam~  9866 okuma=  9832 ( 99%) yazma=    34 cachesiz=     0
+
+=== codex -> claude-opus-5-5-chat (2 tur)
+  istek 1: sys=3 tools=13 msgs= 1 isaret=3 ttl=5m    | toplam~  9831 okuma=  9676 ( 98%) yazma=   155 cachesiz=     0
+  istek 2: sys=3 tools=13 msgs= 3 isaret=3 ttl=5m    | toplam~  9865 okuma=  9831 ( 99%) yazma=    34 cachesiz=     0
+
+=== pi-anth -> claude-opus-5-5-chat (3 tur)
+  istek 1: sys=1 tools= 4 msgs= 1 isaret=3 ttl=5m    | toplam~  1380 okuma=     0 (  0%) yazma=  1380 cachesiz=     0
+  istek 2: sys=1 tools= 4 msgs= 3 isaret=3 ttl=5m    | toplam~  1414 okuma=  1380 ( 97%) yazma=    34 cachesiz=     0
+  istek 3: sys=1 tools= 4 msgs= 5 isaret=3 ttl=5m    | toplam~  1448 okuma=  1414 ( 97%) yazma=    34 cachesiz=     0
+
+=== pi-anth -> claude-opus-5-5-oneshot (2 tur)
+  istek 1: sys=1 tools= 4 msgs= 1 isaret=3 ttl=5m    | toplam~  1380 okuma=     0 (  0%) yazma=  1380 cachesiz=     0
+  istek 2: sys=1 tools= 4 msgs= 3 isaret=3 ttl=5m    | toplam~  1414 okuma=  1380 ( 97%) yazma=    34 cachesiz=     0
+
+=== pi-anth -> claude-opus-5-5 (3 tur)
+  istek 1: sys=1 tools= 4 msgs= 1 isaret=3 ttl=5m    | toplam~  1378 okuma=     0 (  0%) yazma=  1378 cachesiz=     0
+  istek 2: sys=1 tools= 4 msgs= 3 isaret=3 ttl=5m    | toplam~  1412 okuma=  1378 ( 97%) yazma=    34 cachesiz=     0
+  istek 3: sys=1 tools= 4 msgs= 5 isaret=3 ttl=5m    | toplam~  1446 okuma=  1412 ( 97%) yazma=    34 cachesiz=     0
+
+=== opencode-anth -> claude-opus-5-5-chat (3 tur)
+  istek 1: sys=1 tools= 0 msgs= 1 isaret=2 ttl=5m    | toplam~   522 okuma=     0 (  0%) yazma=   522 cachesiz=     0
+  istek 2: sys=4 tools=12 msgs= 1 isaret=4 ttl=5m    | toplam~  6803 okuma=     0 (  0%) yazma=  6803 cachesiz=     0
+  istek 3: sys=4 tools=12 msgs= 3 isaret=4 ttl=5m    | toplam~  6837 okuma=  6803 ( 99%) yazma=    34 cachesiz=     0
+  istek 4: sys=4 tools=12 msgs= 5 isaret=4 ttl=5m    | toplam~  6871 okuma=  6837 ( 99%) yazma=    34 cachesiz=     0
+
+=== opencode-anth -> claude-opus-5-5-oneshot (2 tur)
+  istek 1: sys=1 tools= 0 msgs= 1 isaret=2 ttl=5m    | toplam~   522 okuma=     0 (  0%) yazma=   522 cachesiz=     0
+  istek 2: sys=4 tools=12 msgs= 1 isaret=4 ttl=5m    | toplam~  6806 okuma=     0 (  0%) yazma=  6806 cachesiz=     0
+  istek 3: sys=4 tools=12 msgs= 3 isaret=4 ttl=5m    | toplam~  6840 okuma=  6806 ( 99%) yazma=    34 cachesiz=     0
+
+=== claude -> claude-opus-5-5-session (3 tur)
+  istek 1: sys=2 tools=12 msgs= 2 isaret=3 ttl=5m    | toplam~ 12302 okuma=     0 (  0%) yazma= 12302 cachesiz=     0
+  istek 2: sys=2 tools=12 msgs= 4 isaret=3 ttl=5m    | toplam~ 12336 okuma= 12302 ( 99%) yazma=    34 cachesiz=     0
+  istek 3: sys=2 tools=12 msgs= 6 isaret=3 ttl=5m    | toplam~ 12370 okuma= 12336 ( 99%) yazma=    34 cachesiz=     0

@@ -1,0 +1,79 @@
+# LiteLLM proxy config: Vertex AI üzerinden Claude, prompt cache alias'ları
+#
+# Test edildiği sürümler: LiteLLM 1.102.4 ve 1.109.5
+# Test edilen araçlar: Claude Code 2.1.332, Codex 0.172.0, pi 1.7.0, opencode 2.4.3, agy 1.5.20
+#
+# Dört alias aynı Vertex modeline gider; fark yalnızca LiteLLM'in cache işaretini
+# (cache_control) nereye ve hangi süreyle koyduğudur. Ayrıntı: model-adlari.md
+#
+#   claude-opus-5-5           işaret yok          Claude Code, tekil istekler
+#   claude-opus-5-5-chat      system + son mesaj  5 dk    Codex, pi, opencode (varsayılan)
+#   claude-opus-5-5-session   system + son mesaj  1 saat  5–60 dk arayla dönülen oturumlar
+#   claude-opus-5-5-oneshot   yalnızca system     5 dk    aynı talimatla toplu işler
+#
+# role: developer noktası Codex içindir (system prompt'u bu rolle gönderir); sırası bilerek sondadır,
+# 4 işaret limiti dolarsa atlanan o olur.
+#
+# Bilerek OLMAYAN ayarlar (gerekçeler durum-tablolari.md içinde):
+#   - litellm_settings.enable_anthropic_prompt_caching     -> vertex_ai/ modellerini kapsamıyor
+#   - router_settings.default_litellm_params ile global injection -> Gemini ve on-prem modellere zarar verir
+#   - litellm_settings.drop_params: true (global)           -> tüm modellerde parametreleri sessizce siler
+#   - router_settings.optional_pre_call_checks              -> alias başına tek hedef var, etkisiz
+#   - cache: true / Redis                                   -> prompt cache için gerekmez
+#
+# Gemini, OpenAI ve on-prem modellere cache_control_injection_points EKLEMEYİN.
+
+model_list:
+  # 1) Varsayılan: LiteLLM işaret eklemez.
+  - model_name: claude-opus-5-5
+    litellm_params:
+      model: vertex_ai/claude-opus-5-5
+      vertex_project: os.environ/VERTEX_PROJECT
+      vertex_location: global
+      additional_drop_params: ["store"]   # pi `store` gönderir; yalnızca bu parametre atılır
+
+  # 2) Sohbet ve agent: turlar arası 5 dakikadan kısa.
+  - model_name: claude-opus-5-5-chat
+    litellm_params:
+      model: vertex_ai/claude-opus-5-5
+      vertex_project: os.environ/VERTEX_PROJECT
+      vertex_location: global
+      additional_drop_params: ["store"]   # pi `store` gönderir; yalnızca bu parametre atılır
+      cache_control_injection_points:
+        - location: message
+          role: system
+        - location: message
+          index: -1
+        - location: message
+          role: developer      # Codex system prompt'u bu rolle gönderir
+
+  # 3) Aralıklı oturum: kullanıcı 5–60 dk sonra dönüyor.
+  - model_name: claude-opus-5-5-session
+    litellm_params:
+      model: vertex_ai/claude-opus-5-5
+      vertex_project: os.environ/VERTEX_PROJECT
+      vertex_location: global
+      additional_drop_params: ["store"]   # pi `store` gönderir; yalnızca bu parametre atılır
+      cache_control_injection_points:
+        - location: message
+          role: system
+          control: {type: ephemeral, ttl: "1h"}
+        - location: message
+          index: -1
+          control: {type: ephemeral, ttl: "1h"}
+        - location: message
+          role: developer
+          control: {type: ephemeral, ttl: "1h"}
+
+  # 4) Tek seferlik büyük işler: ortak system prompt, her istekte farklı içerik.
+  - model_name: claude-opus-5-5-oneshot
+    litellm_params:
+      model: vertex_ai/claude-opus-5-5
+      vertex_project: os.environ/VERTEX_PROJECT
+      vertex_location: global
+      additional_drop_params: ["store"]   # pi `store` gönderir; yalnızca bu parametre atılır
+      cache_control_injection_points:
+        - location: message
+          role: system
+        - location: message
+          role: developer
