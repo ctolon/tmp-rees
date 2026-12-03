@@ -1,0 +1,28 @@
+model_list:
+  - model_name: mock-gpt
+    litellm_params:
+      model: openai/mock-gpt
+      api_key: fake
+      api_base: http://127.0.0.1:9000/v1
+  - model_name: mock-claude
+    litellm_params:
+      model: anthropic/claude-mock
+      api_key: fake
+      api_base: http://127.0.0.1:9000
+  - model_name: mock-embed
+    litellm_params:
+      model: openai/text-embedding-mock
+      api_key: fake
+      api_base: http://127.0.0.1:9000/v1
+  - model_name: mock-gemini
+    litellm_params:
+      model: gemini/gemini-mock
+      api_key: fake
+      mock_response: "ok"
+
+litellm_settings:
+  success_callback: ["langfuse"]  # sahte Langfuse'a gider (up.sh LANGFUSE_HOST'u sahte upstream'e çevirir)
+  callbacks: session_hook.proxy_handler_instance
+
+general_settings:
+  master_key: sk-test-1234
