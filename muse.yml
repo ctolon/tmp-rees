@@ -1,0 +1,76 @@
+# LiteLLM proxy config: Meta Muse models on Vertex AI (pass-through), with cost tracking.
+#
+# - Replace PROJECT_ID with your GCP project id. Auth: ADC / service account.
+# - Muse is served from the global endpoint only.
+# - Prices are written out so cost tracking works even with LiteLLM's bundled cost map
+#   (LITELLM_LOCAL_MODEL_COST_MAP=True, which lacks the Muse models). Keep
+#   cache_read_input_token_cost: without it LiteLLM prices cached tokens at $0.
+# - Wonder 1.0, Spark 1.3, Ember 1.0: LiteLLM cost map (vertex_ai/meta/...).
+#   Ember 1.1: Meta's API price; not confirmed as the Vertex price. Check Billing -> Reports
+#   and adjust if the SKU price differs.
+
+model_list:
+  - model_name: muse-wonder-1.0
+    litellm_params:
+      model: vertex_ai/meta/muse-wonder-1.0
+      vertex_project: "PROJECT_ID"
+      vertex_location: "global"
+      use_in_pass_through: true
+    model_info:
+      mode: responses
+      max_input_tokens: 1048576
+      max_output_tokens: 131072
+      input_cost_per_token: 0.000004            # $4.00 / 1M
+      cache_read_input_token_cost: 0.0000002    # $0.20 / 1M
+      output_cost_per_token: 0.00002            # $20.00 / 1M
+
+  - model_name: muse-spark-1.3
+    litellm_params:
+      model: vertex_ai/meta/muse-spark-1.3
+      vertex_project: "PROJECT_ID"
+      vertex_location: "global"
+      use_in_pass_through: true
+    model_info:
+      mode: responses
+      max_input_tokens: 1048576
+      max_output_tokens: 131072
+      input_cost_per_token: 0.00000125          # $1.25 / 1M
+      cache_read_input_token_cost: 0.00000015   # $0.15 / 1M
+      output_cost_per_token: 0.00000425         # $4.25 / 1M
+
+  - model_name: muse-ember-1.1
+    litellm_params:
+      model: vertex_ai/meta/muse-ember-1.1
+      vertex_project: "PROJECT_ID"
+      vertex_location: "global"
+      use_in_pass_through: true
+    model_info:
+      mode: responses
+      max_input_tokens: 1048576
+      max_output_tokens: 524288
+      input_cost_per_token: 0.00000007          # $0.07 / 1M
+      cache_read_input_token_cost: 0.000000002  # $0.002 / 1M
+      output_cost_per_token: 0.00000035         # $0.35 / 1M
+
+  - model_name: muse-ember-1.0
+    litellm_params:
+      model: vertex_ai/meta/muse-ember-1.0
+      vertex_project: "PROJECT_ID"
+      vertex_location: "global"
+      use_in_pass_through: true
+    model_info:
+      mode: responses
+      max_input_tokens: 1048576
+      max_output_tokens: 524288
+      input_cost_per_token: 0.0000001                            # $0.10 / 1M
+      cache_read_input_token_cost: 0.000000004                   # $0.004 / 1M
+      output_cost_per_token: 0.0000005                           # $0.50 / 1M
+      # Above 200k input tokens the whole request is billed at these rates:
+      input_cost_per_token_above_200k_tokens: 0.0000003          # $0.30 / 1M
+      cache_read_input_token_cost_above_200k_tokens: 0.000000012 # $0.012 / 1M
+      output_cost_per_token_above_200k_tokens: 0.0000015         # $1.50 / 1M
+
+litellm_settings:
+  # Put the callback file next to this config (or on PYTHONPATH). Load only one of the two:
+  callbacks: vertex_passthrough_cost_callback.proxy_handler_instance   # Muse + Vertex openapi models
+  # callbacks: muse_cost_callback.proxy_handler_instance               # Muse only
