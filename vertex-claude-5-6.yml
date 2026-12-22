@@ -1,0 +1,123 @@
+# Vertex AI (Google managed) - Claude Opus 5.6 ve Sonnet 5.6
+# LiteLLM cost map'inde henüz vertex_ai/ satırları yok; fiyat ve yetenekler burada elle tanımlı.
+# Fiyat: https://cloud.google.com/model-garden/partner-models/pricing (2026-12-22)
+#
+# Gerekenler: VERTEXAI_PROJECT ve Google kimliği (GOOGLE_APPLICATION_CREDENTIALS / ADC).
+# vertex_location yalnızca global, us veya eu olabilir; us-east5 gibi tek bölgeler bu modelleri sunmaz.
+
+model_list:
+
+  # OPUS 5.6 - projede data sharing açık (veya onaylı ZDR) olmalı, yoksa 403 döner
+  - model_name: "vertex_ai/claude-opus-5-6"
+    litellm_params:
+      model: "vertex_ai/claude-opus-5-6"
+      vertex_project: os.environ/VERTEXAI_PROJECT
+      vertex_location: "global"
+      # Model bunları 400 ile reddeder; LiteLLM YAML'daki supports_sampling_params'ı okumadığı için burada atılıyor
+      additional_drop_params: ["temperature", "top_p", "top_k"]
+    model_info:
+      mode: chat
+      litellm_provider: vertex_ai-anthropic_models
+      max_input_tokens: 1000000
+      max_output_tokens: 128000
+
+      # USD / token (global endpoint)
+      input_cost_per_token: 0.000004
+      output_cost_per_token: 0.00002
+      cache_creation_input_token_cost: 0.000005            # 5 dk cache yazma
+      cache_creation_input_token_cost_above_1hr: 0.000008  # 1 saat cache yazma
+      cache_read_input_token_cost: 0.0000002
+      input_cost_per_token_batches: 0.000002
+      output_cost_per_token_batches: 0.00001
+      cache_creation_input_token_cost_batches: 0.0000025
+      cache_read_input_token_cost_batches: 0.0000001
+      regional_endpoint_uplift_multiplier: 1.1  # vertex_location us/eu ise +%10
+      search_context_cost_per_query:            # web search: $10 / 1000 arama
+        search_context_size_low: 0.01
+        search_context_size_medium: 0.01
+        search_context_size_high: 0.01
+      prompt_cache_min_tokens: 512
+
+      # Thinking: kapatılamaz, budget_tokens yok; derinlik effort ile ayarlanır
+      supports_reasoning: true
+      supports_adaptive_thinking: true
+      thinking_always_on: true
+      default_reasoning_effort: medium
+      supports_low_reasoning_effort: true
+      supports_xhigh_reasoning_effort: true
+      supports_max_reasoning_effort: true
+      supports_output_config: true
+
+      # Modelin 400 ile reddettikleri
+      supports_sampling_params: false   # temperature / top_p / top_k
+      supports_forced_tool_use: false   # tool_choice any / tool
+      supports_assistant_prefill: false
+
+      supports_function_calling: true
+      supports_tool_choice: true
+      supports_response_schema: true
+      supports_native_structured_output: true
+      supports_prompt_caching: true
+      supports_mid_conversation_system: true
+      supports_vision: true
+      supports_pdf_input: true
+      supports_computer_use: true
+      supports_web_search: true
+
+  # SONNET 5.6
+  - model_name: "vertex_ai/claude-sonnet-5-6"
+    litellm_params:
+      model: "vertex_ai/claude-sonnet-5-6"
+      vertex_project: os.environ/VERTEXAI_PROJECT
+      vertex_location: "global"
+      # Model bunları 400 ile reddeder; LiteLLM YAML'daki supports_sampling_params'ı okumadığı için burada atılıyor
+      additional_drop_params: ["temperature", "top_p", "top_k"]
+    model_info:
+      mode: chat
+      litellm_provider: vertex_ai-anthropic_models
+      max_input_tokens: 1000000
+      max_output_tokens: 128000
+
+      # USD / token (global endpoint)
+      input_cost_per_token: 0.000002
+      output_cost_per_token: 0.00001
+      cache_creation_input_token_cost: 0.0000025            # 5 dk cache yazma
+      cache_creation_input_token_cost_above_1hr: 0.000004  # 1 saat cache yazma
+      cache_read_input_token_cost: 0.0000001
+      input_cost_per_token_batches: 0.000001
+      output_cost_per_token_batches: 0.000005
+      cache_creation_input_token_cost_batches: 0.00000125
+      cache_read_input_token_cost_batches: 0.00000005
+      regional_endpoint_uplift_multiplier: 1.1  # vertex_location us/eu ise +%10
+      search_context_cost_per_query:            # web search: $10 / 1000 arama
+        search_context_size_low: 0.01
+        search_context_size_medium: 0.01
+        search_context_size_high: 0.01
+      prompt_cache_min_tokens: 512
+
+      # Thinking: kapatılamaz, budget_tokens yok; derinlik effort ile ayarlanır
+      supports_reasoning: true
+      supports_adaptive_thinking: true
+      thinking_always_on: true
+      supports_between_tools_thinking: false
+      default_reasoning_effort: medium
+      supports_low_reasoning_effort: true
+      supports_xhigh_reasoning_effort: true
+      supports_max_reasoning_effort: true
+      supports_output_config: true
+
+      # Modelin 400 ile reddettikleri
+      supports_sampling_params: false   # temperature / top_p / top_k
+      supports_forced_tool_use: false   # tool_choice any / tool
+      supports_assistant_prefill: false
+
+      supports_function_calling: true
+      supports_tool_choice: true
+      supports_response_schema: true
+      supports_native_structured_output: true
+      supports_prompt_caching: true
+      supports_mid_conversation_system: true
+      supports_vision: true
+      supports_pdf_input: true
+      supports_computer_use: true
+      supports_web_search: true
